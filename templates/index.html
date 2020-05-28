@@ -19,6 +19,7 @@
     <!-- Demo styles -->
     <style>
 
+
         html, body {
             position: relative;
             height: 100%;
@@ -33,7 +34,9 @@
             margin: 0;
             padding: 0;
         }
-
+        .display_none{
+            display: none;
+        }
         .swiper-container {
             width: 100%;
             height: 100%;
@@ -87,6 +90,8 @@
 <!-- Swiper -->
 <div class="swiper-container">
     <div class="swiper-wrapper">
+
+
 
         <!-- Page 0 封面 -->
         <div class="swiper-slide">
@@ -627,7 +632,7 @@
                         <img src="http://39.98.67.159:1314/static/img/520.png"
                              style="opacity: 0;"></div>
                 </div>
-                <div ele-id="16" class="rotateZ0"
+                <div ele-id="16" class="wenzi"
                      style="width: 100%; height: 200px; left: 0px; top: 100px; position: absolute; opacity: 1; transform: rotate(0deg); cursor: pointer;">
                     <div class="ani"
                          swiper-animate-effect="zoomIn" swiper-animate-duration="2s" swiper-animate-delay="1.0s"
@@ -635,6 +640,15 @@
                         <img src="http://39.98.67.159:1314/static/img/wenzi.png"
                              style="opacity: 0;"></div>
                 </div>
+                <div ele-id="16" class="yanhua display_none"
+                     style="width: 100%; height: 200px; left: 0px; top: 100px; position: absolute; opacity: 1; transform: rotate(0deg); cursor: pointer;">
+                    <div class="ani"
+                         swiper-animate-effect="zoomIn" swiper-animate-duration="1s" swiper-animate-delay="1.30s"
+                         style="position: absolute; width: 100%; height: 100%; overflow: hidden; border-radius: 0px; box-shadow: black 0px 0px 0px; background-image: url(http://39.98.67.159:1314/static/img/yanhua.gif); background-repeat: no-repeat; background-size: cover; display: block;">
+                        <img src="http://39.98.67.159:1314/static/img/yanhua.gif"
+                             style="opacity: 0;"></div>
+                </div>
+
 
                 <div ele-id="16" class="rotateZ0"
                      style="width: 135.844px; height: 98.3229px; left: 139.078px; top: 370px; position: absolute; opacity: 1; transform: rotate(0deg); cursor: pointer;">
@@ -654,7 +668,7 @@
                 </div>
 
                 <div ele-id="122"
-                     class="ani"
+                     class="ani anniu"
                      swiper-animate-effect="fadeInUp" swiper-animate-duration="2s" swiper-animate-delay="2.0s"
                      style="width: 100%; height: 200px; left: 0px; top: 400px; position: absolute; opacity: 1; transform: rotate(0deg); cursor: pointer;">
                     <button class="mychoice" bt-type='ok'
@@ -665,6 +679,22 @@
                             style="position: absolute;width: 160px;height: 46px;right: 30px;top: 190px;border-radius: 10px;box-shadow: black 0px 0px 0px;background-color:#f0ad4e; color:#FFF; display: block;border: none;font-size: 26px;">
                         不好
                     </button>
+                </div>
+
+                <div ele-id="122"
+                     class="ani qiqiu display_none"
+                     swiper-animate-effect="fadeInUp" swiper-animate-duration="2.0s" swiper-animate-delay="0s"
+                     style="width: 100%; height: 400px; left: 0px; top: 320px; position: absolute; opacity: 1; transform: rotate(0deg); cursor: pointer;">
+                    <div class=""
+                            style="position: absolute;width: 200px;height: 300px;left: 0px;top: 150px;border-radius: 10px;background-image: url(http://39.98.67.159:1314/static/img/qiqiu.gif); background-repeat: no-repeat; background-size: 247.106px 191.475px;box-shadow: black 0px 0px 0px; color:#FFF;display: block;border: none;font-size: 26px;">
+                        <img src="http://39.98.67.159:1314/static/img/qiqiu.gif"
+                             style="opacity: 0;">
+                    </div>
+                    <div class=""
+                            style="position: absolute;width: 200px;height: 300px;right: 0px; top: 150px;border-radius: 10px;background-image: url(http://39.98.67.159:1314/static/img/qiqiu.gif); background-repeat: no-repeat; background-size: 247.106px 191.475px;box-shadow: black 0px 0px 0px; color:#FFF; display: block;border: none;font-size: 26px;">
+                         <img src="http://39.98.67.159:1314/static/img/qiqiu.gif"
+                             style="opacity: 0;">
+                    </div>
                 </div>
             </div>
         </div>
@@ -820,6 +850,11 @@
                             , yes: function (index) {
                                 layer.close(index);
                                 // 确定了...
+                                log_action('IMOK','-1')
+                                $('.wenzi').addClass('display_none')
+                                $('.anniu').addClass('display_none')
+                                $('.yanhua').removeClass('display_none')
+                                $('.qiqiu').removeClass('display_none')
                             }
                         });
 
