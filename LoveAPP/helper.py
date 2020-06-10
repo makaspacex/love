@@ -29,7 +29,8 @@ def wechat_log_analyse(csv_file_full_path,csv_flag, force_update=False):
             continue
 
         content = res[4]
-        res_ana['content_lines'].append(content)
+        if len(content)<100:
+            res_ana['content_lines'].append(content)
 
         des = res[1]
         if des == '0':
