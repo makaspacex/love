@@ -1,3 +1,21 @@
+#! /usr/bin/python
+# -*- coding: utf-8 -*-
+# @author izhangxm
+# Copyright 2017 izhangxm@gmail.com. All Rights Reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# ==============================================================================
+
 import os
 import re
 from LoveAPP.mwordcloud.create_word_cloud import create_word_cloud
@@ -11,14 +29,15 @@ def wechat_log_analyse(csv_file_full_path,csv_flag, force_update=False):
         raise Exception('CSV file is not found.')
     result_catch_file = os.path.join(BASE_DIR,'data', csv_flag+'_res_ana_catch.json')
     if os.path.exists(result_catch_file) and force_update is False:
-        fp = open(result_catch_file,'r')
+        fp = open(result_catch_file,'r',encoding='utf-8')
         content = fp.read()
         if len(content)>10:
             jsos_result = json.loads(content)
+            fp.close()
             return jsos_result
 
     res_ana = {'voice_duration':0,'voice_count':0,'voice_avg':0,'emoji_count':0,'u_send':0,'I_send':0,'content_lines':[],'total_count':0}
-    fp = open(csv_file_full_path, 'r')
+    fp = open(csv_file_full_path, 'r',encoding='utf-8')
     re_p = re.compile(r'("[\d]{10}"[\s\S]*?"[\d]{1,}"\n)')
     all_content = fp.read()
     r = re.findall(re_p, all_content)
@@ -53,7 +72,7 @@ def wechat_log_analyse(csv_file_full_path,csv_flag, force_update=False):
     res_ana['voice_avg'] = int( 1.0 * res_ana['voice_duration']/res_ana['voice_count'])
     fp.close()
 
-    json.dump(res_ana, open(result_catch_file,'w+'))
+    json.dump(res_ana, open(result_catch_file,'w+',encoding='utf-8'))
 
     return res_ana
 
@@ -74,7 +93,7 @@ def word_cloud_generate(csv_file_full_path, csv_flag, force_update=False):
     if len(img_list)>0:
         img_list = [os.path.basename(x) for x in img_list]
         top_words_file = os.path.join(cloud_pic_dir, csv_flag + "_top_words_tab.txt")
-        with open(top_words_file, 'r') as fp:
+        with open(top_words_file, 'r',encoding='utf-8') as fp:
             for line in fp.readlines()[:10]:
                 top_10.append(line.split('\t')[0])
         return img_list, top_10

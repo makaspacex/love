@@ -20,12 +20,16 @@ def catch_data(request):
         resp_data['status'] = 0
         resp_data['code'] = 500
         resp_data['info'] = 'Failed: ' + str(e)
+        raise e
 
     return JsonResponse(resp_data)
 
 def index(request):
 
     context = {}
+    context['res_host'] = "http://39.98.67.159:1314"
+    context['res_host'] = ""
+
     time_str = datetime.now().strftime('%H%M')
     if not os.path.exists(os.path.join(BASE_DIR,'data','.opened.txt')) and time_str != '1314':
         return render(request, 'sorry.html', context)
@@ -50,7 +54,7 @@ def index(request):
     if not os.path.exists(os.path.join(BASE_DIR,'data','.opened.txt')):
         mode='w+'
 
-    with open(os.path.join(BASE_DIR,'data','.opened.txt'),mode) as f:
+    with open(os.path.join(BASE_DIR,'data','.opened.txt'),mode,encoding='utf-8') as f:
         content = f.read()
         if content=='':
             opened_times = 1

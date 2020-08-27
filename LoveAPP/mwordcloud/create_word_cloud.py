@@ -59,7 +59,7 @@ def create_word_cloud(content_lines,des_dir,csv_flag):
             wordcloud.to_file(output_filename)
 
     top_words_file = os.path.join(des_dir,prefix_time + "_top_words_tab.txt")
-    top_word = open(top_words_file,'w')
+    top_word = open(top_words_file,'w',encoding='utf-8')
     tmp = words_stat.head(len(words_stat))
     # print(tmp)
     # print(tmp.shape)
