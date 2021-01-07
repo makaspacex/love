@@ -132,3 +132,6 @@ SCREEN_PRINT_LOCK = Lock() # 屏幕输出锁
 LOG_FILE_LOCK = Lock()  # 日志写入锁
 logger = Logger(fp_locker=LOG_FILE_LOCK, file_path=LOG_FILE_PATH, screen_locker=SCREEN_PRINT_LOCK)
 
+
+# res_host = "http://39.98.67.159:1314"
+res_host = "http://127.0.0.1:8000"
